@@ -106,7 +106,7 @@ data class QSS(
     val question:String,
     val selections:List<String>,
     val answer:String,
-){val ans:Int get() = selections.indexOf(answer+1)}
+){val ans:Int get() = selections.indexOf(answer)+1}
 data class QSQ(
     val questionCount: Int,
     val questionList: List<QSS>,
