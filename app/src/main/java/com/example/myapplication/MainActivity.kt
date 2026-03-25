@@ -191,7 +191,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier, rx: Float, ry: Float) 
     }
     LaunchedEffect(Unit) {
         if(page ==0){
-            delay(500)
+            delay(3000)
             page = 1
         }
     }
@@ -209,7 +209,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier, rx: Float, ry: Float) 
                     Spacer(Modifier.height(20.dp))
                     Text("Gyro Quiz", fontSize = 60.sp, fontWeight = FontWeight.Bold ,color = Color.Black )
                     Spacer(Modifier.height(40.dp))
-                    Button({page = 3}) { Text("開始", fontSize = 30.sp, fontWeight = FontWeight.Bold ,color = Color.Black ) }
+                    Button({page = 3;cal = Offset(rx,ry)}) { Text("開始", fontSize = 30.sp, fontWeight = FontWeight.Bold ,color = Color.Black ) }
                 }
             }
             2->{
@@ -221,7 +221,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier, rx: Float, ry: Float) 
                     Spacer(Modifier.height(20.dp))
                     Text("正確率：${((10-wrong)/10f * 100).toInt()}%", fontSize = 60.sp, fontWeight = FontWeight.Bold ,color = Color.Black )
                     Spacer(Modifier.height(40.dp))
-                    Button({page = 3;sc = 0;wrong = 0;qqIdx=0}) { Text("重新開始", fontSize = 30.sp, fontWeight = FontWeight.Bold ,color = Color.Black ) }
+                    Button({page = 3;sc = 0;wrong = 0;qqIdx=0;cal = Offset(rx,ry)}) { Text("重新開始", fontSize = 30.sp, fontWeight = FontWeight.Bold ,color = Color.Black ) }
                 }
             }
             3->{
